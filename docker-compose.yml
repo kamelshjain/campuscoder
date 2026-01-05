@@ -1,0 +1,118 @@
+version: '3.8'
+
+services:
+  # Frontend service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:4000}
+      - NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}
+      - NEXT_PUBLIC_SUPABASE_ANON_KEY=${NEXT_PUBLIC_SUPABASE_ANON_KEY}
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - campus-coder-network
+
+  # Backend service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - NODE_ENV=production
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_SERVICE_KEY=${SUPABASE_SERVICE_KEY}
+      - JUDGE0_API_URL=${JUDGE0_API_URL:-http://judge0:2358}
+      - JUDGE0_API_KEY=${JUDGE0_API_KEY}
+      - AI_SERVICE_URL=${AI_SERVICE_URL}
+      - AI_SERVICE_KEY=${AI_SERVICE_KEY}
+      - JPLAG_SERVICE_URL=${JPLAG_SERVICE_URL:-http://jplag:8080}
+    volumes:
+      - jplag_temp:/app/temp
+    depends_on:
+      - jplag
+    restart: unless-stopped
+    networks:
+      - campus-coder-network
+
+  # JPlag service - Java-based plagiarism detection
+  jplag:
+    image: openjdk:17-slim
+    ports:
+      - "8080:8080"
+    volumes:
+      - jplag_data:/data
+      - jplag_temp:/temp
+    working_dir: /app
+    environment:
+      - JAVA_OPTS=-Xmx512m
+    command: >
+      sh -c "
+      echo 'JPlag service ready for integration';
+      echo 'Mount JPlag JAR file and configure service endpoint';
+      tail -f /dev/null
+      "
+    restart: unless-stopped
+    networks:
+      - campus-coder-network
+    # Note: In production, replace with actual JPlag service implementation
+    # You can download JPlag JAR from: https://github.com/jplag/JPlag/releases
+    # Mount the JAR and create a wrapper service to expose HTTP endpoints
+
+  # Judge0 service (optional self-hosted)
+  # Uncomment to use self-hosted Judge0 instead of external API
+  # judge0:
+  #   image: judge0/judge0:1.13.0
+  #   ports:
+  #     - "2358:2358"
+  #   environment:
+  #     - REDIS_HOST=judge0-redis
+  #     - POSTGRES_HOST=judge0-db
+  #     - POSTGRES_USER=judge0
+  #     - POSTGRES_PASSWORD=YourSecurePassword
+  #     - POSTGRES_DB=judge0
+  #   depends_on:
+  #     - judge0-db
+  #     - judge0-redis
+  #   restart: unless-stopped
+  #   networks:
+  #     - campus-coder-network
+  #
+  # judge0-db:
+  #   image: postgres:13
+  #   environment:
+  #     - POSTGRES_USER=judge0
+  #     - POSTGRES_PASSWORD=YourSecurePassword
+  #     - POSTGRES_DB=judge0
+  #   volumes:
+  #     - judge0_db_data:/var/lib/postgresql/data
+  #   restart: unless-stopped
+  #   networks:
+  #     - campus-coder-network
+  #
+  # judge0-redis:
+  #   image: redis:6
+  #   command: redis-server --appendonly yes
+  #   volumes:
+  #     - judge0_redis_data:/data
+  #   restart: unless-stopped
+  #   networks:
+  #     - campus-coder-network
+
+networks:
+  campus-coder-network:
+    driver: bridge
+
+volumes:
+  jplag_data:
+  jplag_temp:
+  # judge0_db_data:
+  # judge0_redis_data:

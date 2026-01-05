@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fix Permissions - Campus Coder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 { color: #333; }
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #2563eb;
+        }
+        .success {
+            background: #10b981;
+            padding: 15px;
+            border-radius: 6px;
+            color: white;
+            margin: 15px 0;
+            display: none;
+        }
+        .info {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Fix Permissions Issue</h1>
+        
+        <div class="info">
+            <strong>Problem:</strong> Your cached user data shows you as a "student" but you're actually an "admin".<br>
+            <strong>Solution:</strong> Clear cache and log in again.
+        </div>
+
+        <button onclick="clearCache()">1. Clear Cache</button>
+        <button onclick="logout()">2. Logout</button>
+        <button onclick="goToLogin()">3. Go to Login</button>
+        
+        <div id="success" class="success">
+            ✅ Cache cleared! Now click "Logout" then "Go to Login" to log in again.
+        </div>
+
+        <div style="margin-top: 30px; padding: 15px; background: #fef3c7; border-radius: 6px;">
+            <strong>Steps:</strong>
+            <ol>
+                <li>Click "Clear Cache"</li>
+                <li>Click "Logout"</li>
+                <li>Click "Go to Login"</li>
+                <li>Log in with kushpalakjain@gmail.com</li>
+                <li>Try uploading questions again</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function clearCache() {
+            localStorage.removeItem('userProfile');
+            localStorage.removeItem('sb-arwmjyqgwmfzzfgkciye-auth-token');
+            sessionStorage.clear();
+            document.getElementById('success').style.display = 'block';
+            console.log('✅ Cache cleared');
+        }
+
+        function logout() {
+            // Clear all storage
+            localStorage.clear();
+            sessionStorage.clear();
+            
+            // Clear cookies
+            document.cookie.split(";").forEach(function(c) { 
+                document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/"); 
+            });
+            
+            alert('✅ Logged out! Click "Go to Login" next.');
+        }
+
+        function goToLogin() {
+            window.location.href = 'http://localhost:3000/login';
+        }
+    </script>
+</body>
+</html>

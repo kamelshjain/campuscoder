@@ -1,0 +1,7 @@
+title,question,difficulty_level,language,test_input,expected_output,hidden_testcases
+"Sum Two Numbers","Write a function that takes two numbers and returns their sum. Function signature: function sum(a, b)",easy,javascript,"2,3",5,"[{""input"":""5,10"",""output"":""15""},{""input"":""0,0"",""output"":""0""}]"
+"Reverse String","Write a function that reverses a given string. Function signature: function reverseString(str)",easy,python,"""hello""","""olleh""","[{""input"":""world"",""output"":""dlrow""},{""input"":""a"",""output"":""a""}]"
+"Find Maximum","Write a function that finds the maximum number in an array. Function signature: function findMax(arr)",medium,javascript,"[1,5,3,9,2]",9,"[{""input"":""[10,20,5]"",""output"":""20""},{""input"":""[-1,-5,-3]"",""output"":""-1""}]"
+"Palindrome Check","Write a function that checks if a string is a palindrome. Function signature: function isPalindrome(str)",medium,python,"""racecar""",true,"[{""input"":""hello"",""output"":false},{""input"":""a"",""output"":true}]"
+"Binary Search","Implement binary search algorithm. Function signature: function binarySearch(arr, target)",hard,javascript,"[1,2,3,4,5],3",2,"[{""input"":""[1,5,9,13],5"",""output"":""1""},{""input"":""[1,2,3],4"",""output"":""-1""}]"
+"Fibonacci","Write a function to calculate the nth Fibonacci number. Function signature: function fibonacci(n)",hard,python,5,5,"[{""input"":""10"",""output"":""55""},{""input"":""1"",""output"":""1""}]"

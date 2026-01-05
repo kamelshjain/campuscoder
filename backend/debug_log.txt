@@ -1,0 +1,6 @@
+Starting test...
+API Key present: true
+API Key prefix: AIza
+Sending request to models/gemini-2.0-flash...
+Response: Hello! How can I help you today?
+
